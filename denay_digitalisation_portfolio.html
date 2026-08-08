@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>De Nay Aung — Digitalisation Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f1418;
+    --bg-panel: #161d23;
+    --bg-panel-hover: #1b232a;
+    --line: #26313a;
+    --line-bright: #364652;
+    --text: #e8edf0;
+    --text-dim: #93a3ad;
+    --text-faint: #5c6b74;
+    --copper: #e0964f;
+    --copper-dim: #7a5836;
+    --teal: #4fd1c5;
+    --teal-dim: #2a5f5a;
+    --amber: #e0964f;
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    background-image:
+      radial-gradient(ellipse 900px 500px at 15% -10%, rgba(224,150,79,0.08), transparent),
+      radial-gradient(ellipse 700px 500px at 90% 10%, rgba(79,209,197,0.05), transparent);
+    color: var(--text);
+    font-family: var(--font-display);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; }
+
+  ::selection { background: var(--copper); color: #0f1418; }
+
+  .wrap {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  /* ---------- topbar ---------- */
+  .topbar {
+    border-bottom: 1px solid var(--line);
+    padding: 18px 0;
+    position: sticky;
+    top: 0;
+    background: rgba(15,20,24,0.85);
+    backdrop-filter: blur(10px);
+    z-index: 10;
+  }
+  .topbar .wrap { display: flex; align-items: center; justify-content: space-between; }
+  .brand {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    color: var(--text-dim);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .brand .dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--teal);
+    box-shadow: 0 0 8px var(--teal);
+    animation: pulse 2.2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+  .nav-links {
+    display: flex;
+    gap: 26px;
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    color: var(--text-dim);
+  }
+  .nav-links a { text-decoration: none; transition: color .15s; }
+  .nav-links a:hover { color: var(--copper); }
+  @media (max-width: 600px) { .nav-links { display: none; } }
+
+  /* ---------- hero ---------- */
+  .hero {
+    padding: 88px 0 64px;
+    border-bottom: 1px solid var(--line);
+  }
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 22px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .eyebrow::before {
+    content: '';
+    width: 22px; height: 1px;
+    background: var(--teal);
+  }
+  h1 {
+    font-size: clamp(38px, 6vw, 60px);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    max-width: 780px;
+  }
+  h1 .accent { color: var(--copper); }
+  .hero-sub {
+    margin-top: 22px;
+    font-size: 17px;
+    color: var(--text-dim);
+    max-width: 620px;
+    line-height: 1.65;
+  }
+  .hero-meta {
+    margin-top: 40px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .pill {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    padding: 7px 13px;
+    border: 1px solid var(--line-bright);
+    border-radius: 5px;
+    color: var(--text-dim);
+    background: var(--bg-panel);
+  }
+  .hero-links {
+    margin-top: 32px;
+    display: flex;
+    gap: 22px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+  }
+  .hero-links a {
+    text-decoration: none;
+    color: var(--text);
+    border-bottom: 1px solid var(--line-bright);
+    padding-bottom: 2px;
+    transition: border-color .15s, color .15s;
+  }
+  .hero-links a:hover { color: var(--copper); border-color: var(--copper); }
+
+  /* ---------- section shared ---------- */
+  section.block { padding: 64px 0; border-bottom: 1px solid var(--line); }
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 34px;
+  }
+  .section-title {
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .section-count {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-faint);
+  }
+
+  /* ---------- project cards (status console style) ---------- */
+  .project {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--bg-panel);
+    padding: 26px 28px;
+    margin-bottom: 18px;
+    transition: border-color .18s, background .18s;
+  }
+  .project:hover { border-color: var(--line-bright); background: var(--bg-panel-hover); }
+  .project-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .project-name {
+    font-size: 19px;
+    font-weight: 600;
+  }
+  .status-tag {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    padding: 4px 10px;
+    border-radius: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    height: fit-content;
+  }
+  .status-tag.live { background: rgba(79,209,197,0.1); color: var(--teal); border: 1px solid var(--teal-dim); }
+  .status-tag.repo { background: rgba(224,150,79,0.1); color: var(--copper); border: 1px solid var(--copper-dim); }
+  .status-tag .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+  .project-desc {
+    margin-top: 12px;
+    color: var(--text-dim);
+    font-size: 14.5px;
+    line-height: 1.65;
+    max-width: 680px;
+  }
+  .project-facts {
+    margin-top: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 10px;
+  }
+  .fact {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--text-faint);
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--line);
+    padding: 4px 9px;
+    border-radius: 4px;
+  }
+  .project-links {
+    margin-top: 20px;
+    display: flex;
+    gap: 20px;
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+  }
+  .project-links a {
+    text-decoration: none;
+    color: var(--text-dim);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: color .15s;
+  }
+  .project-links a:hover { color: var(--copper); }
+  .project-links a svg { width: 13px; height: 13px; }
+
+  /* ---------- skills grid ---------- */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .skill-col {
+    background: var(--bg-panel);
+    padding: 22px 24px;
+  }
+  .skill-col h4 {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 14px;
+  }
+  .skill-col ul { list-style: none; }
+  .skill-col li {
+    font-size: 14px;
+    color: var(--text-dim);
+    padding: 5px 0;
+  }
+  .skill-col li::before {
+    content: '›';
+    color: var(--copper);
+    margin-right: 8px;
+  }
+  .learning-note {
+    margin-top: 20px;
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    color: var(--text-faint);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .learning-note .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--amber);
+    animation: pulse 2.2s ease-in-out infinite;
+  }
+
+  /* ---------- certs ---------- */
+  .cert-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 14.5px;
+  }
+  .cert-row:last-child { border-bottom: none; }
+  .cert-row span:last-child {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--text-faint);
+  }
+
+  /* ---------- footer ---------- */
+  footer {
+    padding: 48px 0 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  footer .foot-left {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-faint);
+  }
+  footer .foot-links {
+    display: flex;
+    gap: 22px;
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+  }
+  footer .foot-links a { text-decoration: none; color: var(--text-dim); transition: color .15s; }
+  footer .foot-links a:hover { color: var(--copper); }
+
+  @media (max-width: 600px) {
+    .hero { padding: 60px 0 44px; }
+    section.block { padding: 44px 0; }
+    .project { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="brand"><span class="dot"></span>DE NAY AUNG / SYSTEMS ONLINE</div>
+    <div class="nav-links">
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#certs">Certifications</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Digitalisation Portfolio</div>
+    <h1>Infrastructure, deployment,<br>and <span class="accent">low-code</span> systems.</h1>
+    <p class="hero-sub">
+      Information Technology student building toward a DevOps-focused career —
+      cloud networking, application deployment, and business process digitalisation,
+      proven through self-directed projects rather than coursework alone.
+    </p>
+    <div class="hero-meta">
+      <span class="pill">Yogyakarta, Indonesia</span>
+      <span class="pill">GPA 3.90 / 4.00</span>
+      <span class="pill">GSoC Contributor</span>
+      <span class="pill">ASEAN National</span>
+    </div>
+    <div class="hero-links">
+      <a href="https://github.com/Denay2468" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/de-nay-aung-7bb85a249/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="mailto:denayaung13@gmail.com">Email</a>
+    </div>
+  </div>
+</div>
+
+<section class="block" id="projects">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-title">Projects</div>
+      <div class="section-count">03 deployed</div>
+    </div>
+
+    <div class="project">
+      <div class="project-top">
+        <div class="project-name">TruthLens — MIL Scanner</div>
+        <span class="status-tag live"><span class="dot"></span>Live</span>
+      </div>
+      <p class="project-desc">
+        A full-stack fact-checking tool built independently for the UNESCO Media and
+        Information Literacy Hackathon. Scans text, links, and media clips and returns
+        a verdict, using an LLM verification pipeline and Whisper-based transcription.
+      </p>
+      <div class="project-facts">
+        <span class="fact">FastAPI</span>
+        <span class="fact">React / Vite</span>
+        <span class="fact">Groq API</span>
+        <span class="fact">Railway</span>
+        <span class="fact">Vercel</span>
+      </div>
+      <div class="project-links">
+        <a href="https://truthlens-blush-seven.vercel.app" target="_blank" rel="noopener">→ Live demo</a>
+        <a href="https://github.com/Denay2468/full" target="_blank" rel="noopener">→ Source</a>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-top">
+        <div class="project-name">AWS VPC Lab — Load Balancer &amp; OpenVPN</div>
+        <span class="status-tag repo"><span class="dot"></span>Documented</span>
+      </div>
+      <p class="project-desc">
+        A custom AWS network built from scratch — subnets across tiers, a load-balanced
+        web layer, and a working OpenVPN connection into the VPC, with the full
+        architecture and setup process documented for reproducibility.
+      </p>
+      <div class="project-facts">
+        <span class="fact">AWS VPC</span>
+        <span class="fact">Subnetting</span>
+        <span class="fact">Load Balancing</span>
+        <span class="fact">OpenVPN</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/Denay2468/aws-vpc-lab" target="_blank" rel="noopener">→ Source &amp; README</a>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-top">
+        <div class="project-name">Vorta — Google Summer of Code</div>
+        <span class="status-tag repo"><span class="dot"></span>Merged</span>
+      </div>
+      <p class="project-desc">
+        Contributed Python features and bug fixes to Vorta, an open-source backup
+        application, working with international mentors through GitHub pull requests
+        and code review as part of the Borg Collective.
+      </p>
+      <div class="project-facts">
+        <span class="fact">Python</span>
+        <span class="fact">Git / GitHub</span>
+        <span class="fact">Code Review</span>
+        <span class="fact">Open Source</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/borgbase/vorta/pull/2479" target="_blank" rel="noopener">→ PR #2479</a>
+        <a href="https://github.com/borgbase/vorta/pull/2471" target="_blank" rel="noopener">→ PR #2471</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="skills">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-title">Technical Skills</div>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-col">
+        <h4>Programming</h4>
+        <ul>
+          <li>Python</li>
+          <li>C++</li>
+          <li>HTML</li>
+          <li>SQL</li>
+        </ul>
+      </div>
+      <div class="skill-col">
+        <h4>Tools</h4>
+        <ul>
+          <li>Git &amp; GitHub</li>
+          <li>Linux</li>
+          <li>VS Code</li>
+        </ul>
+      </div>
+      <div class="skill-col">
+        <h4>Cloud &amp; Network</h4>
+        <ul>
+          <li>AWS Cloud</li>
+          <li>Networking / TCP-IP</li>
+          <li>Railway / Vercel</li>
+        </ul>
+      </div>
+      <div class="skill-col">
+        <h4>Languages</h4>
+        <ul>
+          <li>English — Professional</li>
+          <li>Burmese — Native</li>
+          <li>Indonesian — Basic</li>
+        </ul>
+      </div>
+    </div>
+    <div class="learning-note"><span class="dot"></span>Currently learning: Docker · CI/CD (GitHub Actions) · Terraform · Kubernetes basics</div>
+  </div>
+</section>
+
+<section class="block" id="certs">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-title">Certifications</div>
+    </div>
+    <div class="cert-row"><span>AWS AI &amp; Machine Learning Scholar</span><span>AWS</span></div>
+    <div class="cert-row"><span>Cisco IT Essentials</span><span>Cisco</span></div>
+    <div class="cert-row"><span>Cisco C++ Programming (Advanced)</span><span>Cisco</span></div>
+    <div class="cert-row"><span>Cisco HTML Essentials</span><span>Cisco</span></div>
+    <div class="cert-row"><span>100 Days of Python Bootcamp</span><span>Udemy</span></div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; width:100%;">
+    <div class="foot-left">De Nay Aung — Yogyakarta, Indonesia — denayaung13@gmail.com</div>
+    <div class="foot-links">
+      <a href="https://github.com/Denay2468" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/de-nay-aung-7bb85a249/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:denayaung13@gmail.com">Email</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
